@@ -51,18 +51,20 @@
 </footer>
 
 <!-- Scripts -->
-<script src="//code.jquery.com/jquery-1.11.2.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.5/highlight.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/lightbox2/2.7.1/js/lightbox.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.8.0/jquery.min.js" integrity="sha512-Vj+43uBV94+GKe8IqFvfT2x/Vd2O0yvHHQYZ+ytfZi4vKhFv/t8kbcNHyFB+wOe0dL2Ka789NQQGINeVsFqlLw==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js" integrity="sha512-Po6DCRuESTcraRGN10j53SfR1PXxRlCizr8lIyS7xgtJo+0zOuKAkNf67JEFS9Nky7xiYWEi3ZhBMOBMc3wzSg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/languages/scala.min.js" integrity="sha512-hyZQZD4ZC+s80Ckbuvfjfly2TncWvQNpBz5KyU13HK+bJEIAKxiKI6hTb0GHzb+WLzy6cufzw7YRi+FZqtcQeQ==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.12.0/js/lightbox.min.js" integrity="sha512-GPt0Vd//obpTV/wM591euN1F63tIlgHgiqlYWHUr8QdZnjJlGt5a55NN9fd8NlZ0j9aKmIn5IgBtJ/FoHUX1Ww==" crossorigin="anonymous"></script>
 <script>
 
 $(document).ready(function() {
 
   // Syntax highlighting
-  hljs.initHighlightingOnLoad();
+  hljs.configure({ ignoreUnescapedHTML: true }); // Jekyll already wraps code in spans
+  hljs.highlightAll();
 
   // Header
-  var menuToggle = $('#js-mobile-menu').unbind();
+  var menuToggle = $('#js-mobile-menu').off();
   $('#js-navigation-menu').removeClass("show");
   menuToggle.on('click', function(e) {
     e.preventDefault();

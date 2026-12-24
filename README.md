@@ -133,7 +133,7 @@ demo("hello, world!", 10);
 You can change the [HighlightJS theme][highlightjs_theme] in `_config.yml`:
 
 ```yml
-highlightjs_theme: "monokai_sublime"
+highlightjs_theme: "monokai-sublime"
 ```
 
 ### Disqus Settings

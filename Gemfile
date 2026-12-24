@@ -1,8 +1,13 @@
-# A sample Gemfile
 source "https://rubygems.org"
 
-gem "jekyll", "~>3.8"
-gem "jekyll-archives", "~>2.1.1"
-gem "jekyll-sitemap", "~>0.13"
-gem "jekyll-paginate", "~>1.1.0"
-gem 'jekyll-compose', "~>0.8", group: [:jekyll_plugins]
+gem "jekyll", "~> 4.4", ">= 4.4.1"
+
+# Needed by liquid 4; no longer bundled with Ruby since 3.4
+gem "bigdecimal"
+
+group :jekyll_plugins do
+  gem "jekyll-archives", "~> 2.3"
+  gem "jekyll-sitemap", "~> 1.4"
+  gem "jekyll-paginate", "~> 1.1"
+  gem "jekyll-compose", "~> 0.12"
+end

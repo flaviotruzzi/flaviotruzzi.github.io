@@ -1,17 +1,10 @@
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    TeX: {
-      equationNumbers: {
-        autoNumber: "AMS"
-      }
-    },
-    tex2jax: {
-      inlineMath: [ ['$','$'] ],
-      displayMath: [ ['$$','$$'] ],
-      processEscapes: true,
+<script>
+  window.MathJax = {
+    tex: {
+      tags: 'ams',
+      inlineMath: { '[+]': [['$', '$']] },
+      processEscapes: true
     }
-  });
+  };
 </script>
-<script type="text/javascript"
-        src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js" integrity="sha512-P1XdyxLrZH4RHZKmi5aplUXH6vJToUEZI9R+g9uGz5i5ZAjd1tdZqCQd5DrwvcnRlZRsChDdl+fu3tEtVH19DQ==" crossorigin="anonymous"></script>

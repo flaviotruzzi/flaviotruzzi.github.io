@@ -2,9 +2,11 @@
 title: About
 ---
 
-I'm Flavio Sales Truzzi, a software engineer working on machine learning systems. Lately that means making large recommendation models faster to train and cheaper to experiment with, which is what my recent papers from Meta are about. Some of that work is open source, in [FBGEMM](https://github.com/pytorch/FBGEMM/commits?author=flaviotruzzi), the PyTorch library for fast low-precision math and embeddings.
+I'm Flavio Sales Truzzi, a Machine Learning Engineer working on model optimization. I make deep neural networks faster, mostly in training and sometimes in inference, through compilation, hardware-specific optimization, and more efficient algorithms.
 
-Before that I did a master's at the University of São Paulo, on how ad networks should decide which ad to show. I treated it as a sequential decision problem, using Markov decision processes and reinforcement learning.
+My recent papers from Meta are about making large recommendation models faster to train and cheaper to experiment with. Some of my work is open source, in [FBGEMM](https://github.com/pytorch/FBGEMM/commits?author=flaviotruzzi), the PyTorch library for fast low-precision math and embeddings.
+
+Before Meta, I worked at Loadsmart (freight logistics), HolidayCheck in Germany (hotel reviews and travel booking), and Chaordic in Brazil (e-commerce recommendations). I also did a master's at the University of São Paulo on how ad networks should decide which ad to show, using Markov decision processes and reinforcement learning.
 
 ## Papers
 

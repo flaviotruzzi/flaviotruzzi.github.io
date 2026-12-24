@@ -1,0 +1,49 @@
+baseURL = "https://flaviotruzzi.github.io/"
+locale = "en-us"
+title = "Flavio S Truzzi"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  subtitle = "Software engineer, machine learning systems"
+  description = "Notes and papers on machine learning systems by Flavio S Truzzi."
+  author = "Flavio S Truzzi"
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 1
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/archive"
+    weight = 2
+
+  [[menus.social]]
+    name = "GitHub"
+    url = "https://github.com/flaviotruzzi"
+    weight = 1
+  [[menus.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/flavio-sales-truzzi-66b03022"
+    weight = 2
+  [[menus.social]]
+    name = "Twitter"
+    url = "https://twitter.com/flaviotruzzi"
+    weight = 3
+
+# Keep the feed at /feed.xml, where the old site had it.
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+[outputFormats.rss]
+  baseName = "feed"
+
+[markup.highlight]
+  style = "monokai"
+
+# Leave math alone so MathJax can render it: \( inline \) and $$ display $$.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [["$$", "$$"]]
+    inline = [["\\(", "\\)"]]

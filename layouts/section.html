@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="wrapper">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="post-list">
+    {{- range .RegularPages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ .Date.Format "January 2, 2006" }}</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

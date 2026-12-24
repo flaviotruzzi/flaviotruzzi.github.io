@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- if .Params.cover }}
+<div class="cover" style="background-image: url({{ .Params.cover }})">
+  <h1>{{ .Title }}</h1>
+</div>
+{{- end }}
+<article class="wrapper">
+  {{- if not .Params.cover }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- end }}
+  {{- if not .Date.IsZero }}
+  <p class="meta">{{ .Date.Format "January 2, 2006" }}{{ if eq .Section "archive" }} · from the <a href="{{ "/archive/" | relURL }}">archive</a>{{ end }}</p>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

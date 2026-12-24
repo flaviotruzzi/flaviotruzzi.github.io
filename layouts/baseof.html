@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{- $description := site.Params.description }}
+  {{- if .IsPage }}{{ with .Summary }}{{ $description = . | plainify | htmlUnescape | truncate 160 }}{{ end }}{{ end }}
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ .Params.cover | default ((resources.Get "header_image.jpg").Resize "1200x jpg q80").Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "/assets/icon.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "/assets/icon.png" | relURL }}">
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+  {{- end }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Slab:700|Open+Sans:400,400italic,700&display=swap">
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  {{- if .Params.math }}
+  <script>window.MathJax = { tex: { tags: 'ams' } };</script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.1.3/tex-mml-chtml.js" integrity="sha512-P1XdyxLrZH4RHZKmi5aplUXH6vJToUEZI9R+g9uGz5i5ZAjd1tdZqCQd5DrwvcnRlZRsChDdl+fu3tEtVH19DQ==" crossorigin="anonymous"></script>
+  {{- end }}
+</head>
+<body>
+  <header class="nav">
+    <div class="wrapper">
+      <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <nav>
+        {{- range site.Menus.main }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+        {{- end }}
+      </nav>
+    </div>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="footer">
+    <div class="wrapper">
+      <strong>{{ site.Title }}</strong>
+      <nav>
+        {{- range site.Menus.social }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+        {{- end }}
+        <a href="{{ "/feed.xml" | relURL }}">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

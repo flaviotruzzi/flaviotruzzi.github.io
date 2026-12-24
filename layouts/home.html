@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $cover := (resources.Get "header_image.jpg").Resize "1800x webp q75" }}
+<div class="cover" style="background-image: url({{ $cover.RelPermalink }})">
+  <h1>{{ site.Title }}</h1>
+  <p><em>{{ site.Params.subtitle }}</em></p>
+</div>
+<div class="wrapper">
+  {{ .Content }}
+  {{- with site.GetPage "/posts" }}
+  {{- range .RegularPages }}
+  <article class="teaser">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | htmlUnescape | truncate 300 }}</p>
+    <p class="meta">{{ .Date.Format "January 2, 2006" }}</p>
+  </article>
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}

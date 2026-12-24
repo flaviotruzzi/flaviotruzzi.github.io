@@ -29,9 +29,8 @@ jobs:
           curl -fsSLO "$base/$file"
           curl -fsSL "$base/hugo_${HUGO_VERSION}_checksums.txt" | grep " $file\$" | sha256sum -c -
           tar -xzf "$file" -C /usr/local/bin hugo
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - uses: actions/configure-pages@v6
+      - run: hugo --minify
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
